@@ -42,19 +42,25 @@ Movement States
   - EC: TetherEnded -> Default
 (- Slowed?)
 
-Ability States (includes items)
-- Default
-- Silenced
-- Muted
-- Broken
-(- Tethered?)
-(- Rooted?)
-- Stunned
+Ability States (includes items) (CurrentCommand == Ability)
+- Movement (moving to within cast range)
+  - EC: length(Position - CastTarget) <= CastRange -> CastPoint
+- CastPoint
+  - EC: CastTime > CastPoint, IsChanneled -> Channeling
+  - EC: CastTime > CastPoint -> CastBackswing 
+- CastBackswing
+- Channeling
+  - EC: DoneChanneling -> CastBackswing
 
-Attack States
-- Default
-- Disarmed
-- Stunned
+Attack States (CurrentCommand == Attack)
+- Movement (moving to within attack range)
+  - EC: length(Position - AttackTarget) <= AttackRange -> AttackPoint
+- Idle (in between attacks)
+  - EC: AttackTime > AttackPeriod -> AttackPoint
+- AttackPoint
+  - EC: AttackTime > AttackPoint -> AttackBackswing
+- AttackBackswing
+  - EC: AttackTime > AttackPoint + AttackBackswing -> Idle
 
 Command States
 - No Command
